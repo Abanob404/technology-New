@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: supercharge/mongodb-github-action@1.11.0
+        with: { mongodb-version: '7.0', mongodb-replica-set: rs0 }
+      - run: npm ci
+      - run: npm --prefix server ci
+      - run: npm run check:syntax
+      - run: npm run audit:high
+      - run: npm test
+        env:
+          MONGODB_TEST_URI: mongodb://127.0.0.1:27017/?replicaSet=rs0
