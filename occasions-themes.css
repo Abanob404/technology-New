@@ -1,0 +1,181 @@
+/* v2.9.6: occasion themes — polished themed banner, greeting and slow themed particles.
+   Pure CSS/SVG: no images, transform+opacity animations only, pauses when the tab is hidden,
+   and fully disabled under prefers-reduced-motion. Themed colors are fixed (not theme vars),
+   so the banner reads the same in light and dark mode. */
+
+/* ---------- particles ---------- */
+.occ-fx-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:46;contain:strict}
+.occ-fx-layer.occ-fx-preview{z-index:100000}
+.occ-fx-layer .occ-p{position:absolute;display:block;background-size:contain;background-repeat:no-repeat;background-position:center;pointer-events:none;will-change:transform,opacity}
+.occ-p-fall{left:var(--x);top:-6vh;width:var(--size);height:var(--size);opacity:0;animation:occThemeFall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes occThemeFall{
+  0%{transform:translate3d(0,-2vh,0) rotate(0deg);opacity:0}
+  8%{opacity:.92}
+  25%{transform:translate3d(var(--sway),26vh,0) rotate(var(--rot))}
+  50%{transform:translate3d(calc(var(--sway) * -.6),54vh,0) rotate(0deg)}
+  75%{transform:translate3d(var(--sway),80vh,0) rotate(var(--rot))}
+  100%{transform:translate3d(0,112vh,0) rotate(0deg);opacity:.22}
+}
+.occ-p-float{left:var(--x);bottom:-8vh;width:var(--size);height:var(--size);opacity:0;animation:occThemeFloat var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes occThemeFloat{
+  0%{transform:translate3d(0,0,0);opacity:0}
+  10%{opacity:.85}
+  50%{transform:translate3d(var(--sway),-55vh,0)}
+  100%{transform:translate3d(0,-112vh,0);opacity:.15}
+}
+.occ-p-twinkle{left:var(--x);top:var(--y);width:var(--size);height:var(--size);opacity:.2;animation:occThemeTwinkle var(--duration) ease-in-out infinite;animation-delay:var(--delay)}
+@keyframes occThemeTwinkle{0%,100%{opacity:.15;transform:scale(.68)}50%{opacity:.95;transform:scale(1.08)}}
+body.occ-fx-paused .occ-fx-layer .occ-p{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.occ-fx-layer{display:none!important}.occ-banner-decor{animation:none!important}}
+
+/* ---------- themed promo banner ---------- */
+.occ-banner-decor{position:absolute;inset-inline-end:10px;bottom:2px;height:46px;z-index:0;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25));animation:occDecorBob 5.5s ease-in-out infinite}
+.occ-banner-decor svg{height:100%;width:auto;display:block}
+@keyframes occDecorBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.occ-banner-icon{display:inline-flex;width:22px;height:22px;flex:none}
+.occ-banner-icon svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+
+.store-promo-banner.occ-themed .store-promo-banner__inner{overflow:hidden}
+
+/* admin preview wrapper: renders the real storefront banner markup inside a card */
+.occ-preview{margin-top:6px;pointer-events:none}
+.occ-preview .store-promo-banner{width:100%;margin:0;padding-top:0}
+
+@media (max-width:640px){
+  .store-promo-banner.occ-themed .store-promo-banner__inner{padding-inline-end:46px}
+  .occ-banner-decor{height:32px;opacity:.7;inset-inline-end:6px}
+}
+
+/* ---------- v2.9.7: site-wide placement ---------- */
+/* Stack (greeting strip + banner) lives inside the fixed header, so it is at the very top of every page. */
+.occ-top-stack{width:100%;max-width:var(--container-max,1280px);margin:0 auto;padding:0 16px;box-sizing:border-box;display:flex;flex-direction:column;align-items:stretch}
+.occ-top-stack:empty{display:none}
+.store-promo-banner.in-header{width:100%;margin:0;padding:0;background:none!important;box-shadow:none!important;border:0!important;position:relative;z-index:auto}
+.store-promo-banner.in-header .store-promo-banner__inner{min-height:44px}
+/* page content is pushed down by the measured stack height; sticky mobile category rail follows */
+body{padding-top:var(--promo-h,0px)}
+.mobile-category-shell{top:calc(var(--site-header-h) + var(--promo-h,0px))!important}
+html{scroll-padding-top:calc(var(--site-header-h) + var(--promo-h,0px) + 8px)}
+/* falling pieces sit BEHIND page content (and never take clicks) */
+.occ-fx-layer,.seasonal-effect-layer{z-index:-1!important;pointer-events:none!important}
+@media (max-width:640px){.occ-top-stack{padding:0 8px}}
+
+/* v2.9.8: banner keeps the store brand look (colors, edges, typography); occasions only add shapes */
+.occ-top-stack{padding-bottom:8px}
+.store-promo-banner.occ-themed .store-promo-banner__copy,.store-promo-banner.occ-themed .store-promo-banner__cta,.store-promo-banner.occ-themed .store-promo-banner__close{z-index:2}
+.occ-banner-decor{opacity:.95}
+.store-promo-banner,.store-promo-banner.in-header{background:none!important}
+.occ-top-stack{filter:none;box-shadow:none}
+
+/* ---------- v2.9.26: the two-row header stack, with both rows reserved ---------- */
+/* v2.9.20 had a greeting strip row above the promo banner row. v2.9.24 removed the greeting and the
+   banner's inner content spread out (CTA pinned left, text at the right edge). Both rows are back and
+   the height of the whole stack is fixed in CSS, so nothing moves when the greeting fills in or fades. */
+/* v2.9.20's greeting pill look, restored verbatim */
+.seasonal-greeting.occ-greet{background:var(--rd-grad);color:#fff;border:none;font-weight:900}
+.seasonal-greeting.occ-greet{box-shadow:none;background:rgb(var(--color-primary)/.14)!important;color:rgb(var(--color-on-surface))!important;border:1px solid rgb(var(--color-primary)/.28)}
+:root{--promo-h:91px;--promo-strip-h:44px;--greet-h:31px}
+@media(min-width:768px){:root{--promo-h:96px}}
+/* the greeting keeps its own row, permanently: it fades its text, never its space */
+.seasonal-greeting.occ-greet-strip{position:static!important;transform:none!important;left:auto!important;top:auto!important;bottom:auto!important;z-index:auto!important;height:var(--greet-h)!important;max-height:none!important;margin:6px 0 2px!important;padding:5px 14px!important;overflow:hidden!important;border-radius:12px!important;font-size:12px!important;line-height:1.6!important;text-align:center!important;width:100%!important;max-width:none!important;pointer-events:none!important;box-sizing:border-box!important;opacity:0;transition:opacity .35s ease}
+.seasonal-greeting.occ-greet-strip.is-on{opacity:1}
+.seasonal-greeting.occ-greet-strip.is-faded{opacity:0}
+/* v2.9.27: no timer, so no empty band; an empty row takes no space at all (settled before first paint) */
+.seasonal-greeting.occ-greet-strip:empty{display:none!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
+/* the banner row is exactly as v2.9.20 laid it out: content grouped, decorations on the inline end */
+.store-promo-banner.in-header .store-promo-banner__inner{min-height:var(--promo-strip-h)}
+.store-promo-banner.is-placeholder{visibility:hidden}
+
+/* 2.9.29 — one winter panel, with the greeting above the offer */
+.occ-top-stack:not(:has(.store-promo-banner)):has(.occ-greet-strip:empty){padding-bottom:0}
+.occ-top-stack .seasonal-greeting.occ-greet-strip.is-on{
+ margin:4px 0 0!important;border-radius:15px 15px 0 0!important;
+ background:#112841!important;border:1px solid #355675!important;border-bottom:0!important;
+ color:#c7e7ff!important;letter-spacing:0;font-weight:600;font-size:12px!important;
+ white-space:nowrap;text-overflow:ellipsis
+}
+.occ-top-stack .seasonal-greeting.occ-greet-strip.is-on:before,
+.occ-top-stack .seasonal-greeting.occ-greet-strip.is-on:after{content:'✦';color:#ffda8c;font-size:10px;margin:0 10px}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner .store-promo-banner__inner {
+ background:linear-gradient(112deg,#193f61,#112841 40%,#112841 65%,#173952);
+ border:1px solid #355675;box-shadow:none;min-height:52px;gap:16px;
+ padding:7px 48px;justify-content:center;isolation:isolate;box-sizing:border-box
+}
+.occ-top-stack .occ-greet-strip.is-on + .store-promo-banner .store-promo-banner__inner {
+ border-radius:0 0 15px 15px;border-top:0;
+ background:linear-gradient(#112841,#102238)
+}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner__inner:not([style])::before{
+ background:radial-gradient(ellipse 34% 130% at 0 100%,#3476a8a1,transparent),radial-gradient(ellipse 26% 110% at 100% 100%,#21628680,transparent);opacity:1
+}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner__inner[style]::before{opacity:1;background-image:linear-gradient(#06172bbb,#041425c9),var(--promo-image)}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner__copy{color:#f6fbff;font-size:15px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner__copy strong{font-weight:800}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner__cta {
+ background:linear-gradient(110deg,#ffe7aa,#ffc15c);color:#302008;border-radius:11px;
+ padding:6px 16px;min-height:34px;line-height:1.45;gap:8px;font-size:12px;
+ box-shadow:inset 0 1px #fff5d4,0 3px 12px #030d1f35;max-width:42%;white-space:normal;
+ overflow-wrap:anywhere;flex-shrink:0;justify-content:center;text-align:center
+}
+.occ-top-stack .store-promo-banner__cta:hover{filter:brightness(1.08)}
+.occ-top-stack .store-promo-banner__close{border:1px solid #bfe7ff30;background:#07172b85;color:#daefff;width:32px;height:32px;font-size:19px;line-height:1}
+.occ-top-stack .store-promo-banner__close:hover{background:#294965}
+.occ-top-stack :is(a,button):focus-visible{outline:2px solid white;outline-offset:2px}
+:is(.occ-top-stack,.occ-preview) .occ-banner-decor{animation:none;filter:none;max-width:18%;height:38px}
+:is(.occ-top-stack,.occ-preview) .occ-banner-decor svg{max-width:100%}
+:is(.occ-theme-christmas,.occ-theme-winter) .occ-banner-icon{display:none}
+:is(.occ-top-stack,.occ-preview) :is(.occ-theme-christmas,.occ-theme-winter) .occ-banner-decor{
+ inset:0;max-width:none;height:100%;opacity:1
+}
+:is(.occ-theme-christmas,.occ-theme-winter) .occ-banner-decor svg:first-child{
+ position:absolute;bottom:-1px;left:0;width:auto;height:100%;max-width:23%;
+ mask-image:linear-gradient(to right,black 66%,transparent)
+}
+.occ-theme-christmas .occ-banner-decor svg:nth-child(2){position:absolute;right:5%;top:0;height:100%;width:auto;max-width:14%}
+:is(.occ-top-stack,.occ-preview) .store-promo-banner.occ-themed .store-promo-banner__inner:has(.occ-banner-decor){padding-inline:20%}
+@media(max-width:800px){
+ :is(.occ-top-stack,.occ-preview) .store-promo-banner.occ-themed .store-promo-banner__inner:has(.occ-banner-decor),
+ :is(.occ-top-stack,.occ-preview) .store-promo-banner .store-promo-banner__inner {padding:6px 44px 7px 8px;gap:10px;min-height:48px}
+ :is(.occ-top-stack,.occ-preview) .store-promo-banner__copy{font-size:12px}
+ :is(.occ-top-stack,.occ-preview) .store-promo-banner__cta{font-size:11px;padding:6px 10px;gap:4px}
+ .occ-top-stack .seasonal-greeting.occ-greet-strip.is-on{font-size:11px!important;padding-inline:6px!important}
+ .occ-top-stack .occ-banner-decor,.occ-preview .occ-banner-decor{display:none}
+ .occ-top-stack .store-promo-banner__close{right:5px}
+ .occ-top-stack .occ-greet-strip.is-on:is(.occ-theme-christmas,.occ-theme-winter){background:radial-gradient(circle at 5% 50%,#fff8 1px,transparent 2px),radial-gradient(circle at 92% 27%,#ffdf8e99 1px,transparent 2px),linear-gradient(#183855,#112841)!important}
+}
+@media(max-width:370px){.occ-top-stack .store-promo-banner__cta .material-symbols-outlined{display:none}}
+.occ-fx-layer.occ-fx-preview{z-index:100000!important}
+.occ-fx-layer:not(.occ-fx-preview){mask-image:linear-gradient(to right,black,#0005 23%,#0003 50%,#0005 77%,black)}
+.occ-fx-layer .occ-p:not(.occ-crystal){filter:opacity(.7)}
+.occ-fx-layer .occ-crystal{
+ top:-32px;color:#def4ff;opacity:0;animation-name:storeSnow;animation-iteration-count:infinite;animation-timing-function:linear
+}
+.occ-fx-layer .occ-crystal svg{display:block;width:100%;height:100%}
+html:not(.dark) .occ-fx-layer .occ-crystal{color:#4387bc}
+@keyframes storeSnow{
+ 0%{transform:translate3d(0,0,0) rotate(var(--tilt));opacity:0}
+ 12%,83%{opacity:var(--shine)}
+ 20%{transform:translate3d(calc(.65 * var(--wind)),21vh,0) rotate(calc(var(--tilt) + .2 * var(--turn)))}
+ 36%{transform:translate3d(var(--wind),38vh,0) rotate(calc(var(--tilt) + .36 * var(--turn)))}
+ 55%{transform:translate3d(calc(.58 * var(--wind)),58vh,0) rotate(calc(var(--tilt) + .55 * var(--turn)))}
+ 72%{transform:translate3d(calc(-.12 * var(--wind)),76vh,0) rotate(calc(var(--tilt) + .72 * var(--turn)))}
+ 85%{transform:translate3d(0,90vh,0) rotate(calc(var(--tilt) + .85 * var(--turn)))}
+ 100%{transform:translate3d(var(--wind),106vh,0) rotate(calc(var(--tilt) + var(--turn)));opacity:0}
+}
+body:has(>.occ-fx-layer:not(.occ-fx-preview)){isolation:isolate}
+
+/* 2.9.30 — Christmas tree and baubles */
+:is(.occ-top-stack,.occ-preview) .occ-theme-christmas .occ-banner-decor svg:first-child{left:4%;mask-image:none;bottom:0}
+:is(.occ-top-stack,.occ-preview) .occ-theme-christmas .store-promo-banner__inner:not([style])::before{background:radial-gradient(ellipse 26% 150% at 10% 99%,#10846270,transparent),radial-gradient(ellipse 24% 170% at 93% 100%,#ab233b70,transparent)}
+:is(.occ-top-stack,.occ-preview) .occ-theme-christmas .store-promo-banner__cta{background:linear-gradient(115deg,#ffe6aa,#ffbc53)}
+@media(max-width:800px){
+ .occ-top-stack .occ-theme-christmas .occ-banner-decor,.occ-preview .occ-theme-christmas .occ-banner-decor{display:block}
+ :is(.occ-top-stack,.occ-preview) .occ-theme-christmas .occ-banner-decor svg:first-child{left:0;max-width:16%;height:auto;bottom:2px}
+ .occ-theme-christmas .occ-banner-decor svg:nth-child(2){display:none}
+ :is(.occ-top-stack,.occ-preview) .store-promo-banner.occ-themed.occ-theme-christmas .store-promo-banner__inner:has(.occ-banner-decor){padding-inline-end:17%;gap:6px}
+}
+@media(max-width:380px){
+ .occ-top-stack .occ-theme-christmas .occ-banner-decor svg:first-child{max-width:12%}
+ .occ-top-stack .store-promo-banner.occ-themed.occ-theme-christmas .store-promo-banner__inner:has(.occ-banner-decor){padding-inline-end:13%}
+ .occ-top-stack .occ-theme-christmas .store-promo-banner__cta{padding:6px 8px}
+}

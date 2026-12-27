@@ -1,0 +1,25 @@
+.store-activity {
+  visibility:hidden;display:flex;align-items:center;justify-content:center;gap:clamp(12px,2vw,24px);
+  width:fit-content;max-width:100%;margin:16px auto;padding:9px 18px;border-radius:18px;
+  background:linear-gradient(110deg,#ecfdf6,#f0f7ff);border:1px solid #cde5eb;
+  color:#254662;font:700 13px/1.5 Cairo,sans-serif;direction:rtl;
+}
+.dark .store-activity {background:linear-gradient(110deg,#0e2a32,#14263f);border-color:#264456;color:#d2e6f9}
+.store-activity>div {display:flex;align-items:center;gap:9px}
+.store-activity>div+div {border-inline-start:1px solid #7898ad55;padding-inline-start:clamp(12px,2vw,24px)}
+.store-activity small {display:block;color:inherit;font-size:11px;font-weight:500;opacity:.85}
+.store-activity strong {display:block;font:800 19px/1.25 Cairo,sans-serif;font-variant-numeric:tabular-nums;color:#066fa9}
+.dark .store-activity strong {color:#82d7ff}
+.store-activity strong[data-online]{color:#06734f}
+.dark .store-activity strong[data-online]{color:#6ce8b7}
+.store-activity i {width:8px;height:8px;border-radius:50%;background:#16c784;box-shadow:0 0 0 4px #16c78422}
+.store-activity svg {width:21px;color:#259edb}
+.tech-prog-card-actions .tech-prog-btn.is-wa,.tech-prog-detail .tech-prog-btn.is-wa{background:#087945;color:white}
+@media(max-width:480px){
+ .store-activity{padding:9px 10px;gap:10px;font-size:12px}
+ .store-activity>div{gap:7px}
+ .store-activity>div+div{padding-inline-start:10px}
+ .store-activity svg{display:none}
+ .store-activity small{font-size:10px}
+ .store-activity strong{font-size:17px}
+}
